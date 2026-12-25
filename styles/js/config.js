@@ -16,7 +16,7 @@ let charadex = {};
 /* ==================================================================== */
 charadex.site = {
   title: "ARTGALLERVV",
-  url: "http://127.0.0.1:3000",
+  url: "https://artgallervv.github.io",
   description: `VERNE ARTGALLERVV'S PORTFOLIO`
 }
 
