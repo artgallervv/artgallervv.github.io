@@ -1,0 +1,45 @@
+/* ==================================================================== */
+/* Import Charadex
+======================================================================= */
+import { charadex } from '../charadex.js';
+
+
+/* ==================================================================== */
+/* Load
+======================================================================= */
+document.addEventListener("DOMContentLoaded", async () => {
+
+  let dex = await charadex.initialize.page(
+    null,
+    charadex.page.masterlisttwo,
+    null, 
+    async (listData) => {
+
+      if (listData.type == 'profile') {
+
+        console.log(listData.profileArray[0]);
+
+        // Create the log dex
+        if (charadex.tools.checkArray(listData.profileArray[0].masterlisttwolog)) {
+          let logs = await charadex.initialize.page(
+            listData.profileArray[0].masterlisttwolog,
+            charadex.page.masterlisttwo.relatedData['masterlisttwo log']
+          );
+        }
+
+        // Create the image gallery
+        if (charadex.tools.checkArray(listData.profileArray[0].imagegallery)) {
+          let gallery = await charadex.initialize.page(
+            listData.profileArray[0].imagegallery,
+            charadex.page.masterlisttwo.relatedData['image gallery']
+          );
+        }
+
+      }
+
+    }
+  );
+  
+  charadex.tools.loadPage('.softload', 500);
+  
+});

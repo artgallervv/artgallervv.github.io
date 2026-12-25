@@ -1,2 +1,736 @@
-<h1>VERNE ARTGALLERVV PORTFOLIO</h1>
-<p>I'll populate this later ouuuu,,,, ouuuuu,,,, im just testing things for now,,,</p>
+
+
+  <!-- ----------------------------------------------------------------- -->
+<!-- Set up gallery type here!                                          -->
+<!-- ----------------------------------------------------------------- -->
+<script>
+const galleryType = "standard"
+</script>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+  <!-- ----------------------------------------------------------------- -->
+  <!-- About Your Site                                                   -->
+  <!-- ----------------------------------------------------------------- -->
+  <link rel="shortcut icon" type="image/png" href="assets/favicon.png" />
+  <title>Charadex masterlist</title>
+  <meta name="title" content="Charadex masterlist" />
+  <meta name="type" content="website" />
+  <meta name="url" content="https://www.charadex.com/" />
+  <meta name="image" content="assets/meta.png" />
+  <meta name="description" content="A tool for organizing small ARPGs and species.">
+
+  <!-- No AI scraping directives -->
+  <meta name="robots" content="noai">
+  <meta name="robots" content="noimageai">
+
+
+  <!-- ----------------------------------------------------------------- -->
+  <!-- Styles                                                            -->
+  <!-- ----------------------------------------------------------------- -->
+
+  <!-- Bootstrap CSS -->
+  <!-- Using Bootstrap 4.5 because its closest to Toyhou.se's current version -->
+  <!-- https://getbootstrap.com/docs/4.5/getting-started/introduction/ -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css" integrity="sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2" crossorigin="anonymous">
+  
+  <!-- Multiselect CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/css/bootstrap-select.min.css">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+  <!-- ----------------------------------------------------------------- -->
+  <!-- Optional Styles                                                   -->
+  <!-- ----------------------------------------------------------------- -->
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" type="text/css" href="styles/css/charadex.css">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400|Comfortaa:500" rel="stylesheet">
+
+<style>
+    .slideshow-container {
+  max-width: 1000px;
+  position: relative;
+  margin: auto;
+  overflow: hidden;
+}
+
+.mySlides {
+  display: none;
+  position: relative;
+}
+
+.mySlides img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.prev,
+.next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: auto;
+  padding: 16px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  background-color: rgba(0, 0, 0, 0.4);
+  border: none;
+  user-select: none;
+  transition: background-color 0.3s ease;
+}
+
+.prev {
+  left: 0;
+  border-radius: 0 3px 3px 0;
+}
+
+.next {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+.prev:hover,
+.next:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.numbertext {
+  color: white;
+  font-size: 12px;
+  padding: 8px 12px;
+  position: absolute;
+  top: 0;
+  z-index: 1;
+}
+
+.text {
+  color: white;
+  font-size: 15px;
+  padding: 8px 12px;
+  position: absolute;
+  bottom: 8px;
+  width: 100%;
+  text-align: center;
+}
+
+.carousel-dots {
+  text-align: center;
+  padding: 10px 0;
+}
+
+.dot {
+  cursor: pointer;
+  height: 15px;
+  width: 15px;
+  margin: 0 2px;
+  padding: 0;
+  background-color: #bbb;
+  border: none;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.3s ease;
+}
+
+.dot.active,
+.dot:hover {
+  background-color: #717171;
+}
+</style>
+</head>
+
+<body id="charadex-body">
+
+
+  <!-- --------------------------------------------------------------------
+  <-- Header
+  <-------------------------------------------------------------------- -->
+  <div class="load-html" id="header" data-source="includes/header.html"></div>
+
+
+  <!-- --------------------------------------------------------------------
+  <-- Main List
+  <-------------------------------------------------------------------- -->
+  <div class="mt-n5" id="main-container">
+    <div id="charadex-gallery">
+
+      <!-- Top Card Container
+      <!-- ----------------------------------------------------------------- -->
+  
+
+      <!-- List Items Render Here
+      <!-- --------------------------------------------------------------- -->
+
+      <div id="load-items-here"></div>
+<script>
+const loadItemContainer = document.getElementById("load-items-here");
+if (galleryType === "custom") {
+    loadItemContainer.innerHTML = `
+          <div class="row no-gutters charadex-list softload m-n2"></div>`
+}
+
+else if (galleryType === "project") {
+    loadItemContainer.innerHTML = `
+          <div class="row no-gutters charadex-list softload m-n2"></div>`
+}
+
+
+else if(galleryType === "standard") {
+loadItemContainer.innerHTML =`
+    <div class="gallery-row charadex-list softload justify-content-center"></div>`
+}
+
+else {
+    loadItemContainer.innerHTML =`
+<center class="p-5">
+    <h1 class="mt-5" style="font-weight:900">Please select a gallery type to proceed!</h1>
+      <h3>You can do this by opening the HTML file for this page, then setting const galleryType to either <b>"standard"</b> or <b>"custom"</b>. <h3>
+    </center>
+  
+    `
+}
+
+</script>
+      <!-- Pagination
+      <!-- --------------------------------------------------------------- -->
+      <div style="display: none;" class="charadex-pagination-container">
+        <div class="card px-3 py-1 mt-4">
+          <div class="nav d-flex justify-content-center">
+            <div class="btn-prev page-item"><a class="page-link"><i class="fa fa-chevron-left"></i></a></div>
+            <ul class="pagination charadex-pagination charadex-pagination-bottom justify-content-center m-0"></ul>
+            <div class="btn-next page-item"><a class="page-link"><i class="fa fa-chevron-right"></i></a></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- --------------------------------------------------------------------
+  <-- Footer
+  <-------------------------------------------------------------------- -->
+  <div class="load-html" id="footer" data-source="includes/footer.html"></div>
+  
+<div class="backdrop" id="backdrop">
+
+  <span class="x-button">X</span>
+  <img class="enlarged-image mt-5" id ="enlarged-image-id" src="">
+  <span class="enlarged-notes"></span>
+
+</div>
+
+  <!-- --------------------------------------------------------------------
+  <-- Repeat Items
+  <-- Do not remove 'display:none;'
+  <-------------------------------------------------------------------- -->
+  <div style="display:none;">
+
+
+   <!-- Gallery Items
+    <!-- --------------------------------------------------------------- -->
+
+     <div class=" charadex-gallery-item  " id="charadex-gallery-item">
+
+    </div>
+
+  
+   
+<script>
+const loadEntry = document.getElementById("charadex-gallery-item");
+if (galleryType === "custom") {
+    loadEntry.innerHTML = `
+                <div class="h-100 mx-3">
+
+     
+
+        <div class="notes"></div>
+
+        <!-- Image-->
+        <div class="card cd-gallery-card ">
+          <img class="image img-fluid gallery-image " src="" >
+        </div>
+
+    
+
+      </div>`
+}
+
+else if(galleryType === "standard") {
+loadEntry.innerHTML =`
+          <div class="h-100 ">
+      
+  
+
+        <div class="notes"></div>
+
+        <!-- Image-->
+        <div class="card cd-gallery-card  ">
+          <img class="image img-fluid gallery-image " src="" >
+        </div>
+
+    
+
+      </div>`
+}
+
+
+else if(galleryType === "project") {
+loadEntry.innerHTML =`
+           <h1 class="mb-0">
+            <a class="profileid profilelink" href=""></a>
+          </h1>
+          <h3 class="notes"></h3>
+<div class="project-carousel">
+    <div class="slideshow-container">
+
+
+        <div class="mySlides">
+            <div class="numbertext">1/3</div>
+            <img class="image img-fluid m-auto" src="">
+            </div>
+
+                <div class="mySlides">
+            <div class="numbertext">2/3</div>
+            <img class="image2 img-fluid m-auto" src="">
+            </div>
+
+                <div class="mySlides">
+            <div class="numbertext">3/3</div>
+            <img class="image3 img-fluid m-auto" src="">
+            </div>
+
+          <button type ="button" class="prev" data-carousel-action="prev">&#10094</button>
+ <button type ="button" class="next" data-carousel-action="next">&#10095</button>
+
+
+<div class="indicator d-flex justify-content-center">
+    <button type = "button" class="dot" data-slide-to="0" aria-label ="Show 1"></button>
+ <button type = "button" class="dot" data-slide-to="1" aria-label ="Show 2"></button>
+ <button type = "button" class="dot" data-slide-to="2" aria-label ="Show 3"></button>
+ </div>
+`
+}
+
+else {
+    loadEntry.innerHTML =`
+
+  
+    `
+}
+</script>
+  
+
+
+    <!-- Gallery Profile
+    <!-- --------------------------------------------------------------- -->
+    <div class="col-12 p-2" id="charadex-profile">
+      <div class="card">
+
+        <!-- Header -->
+        <div class="card-header p-4 text-center">
+          <h3 class="mb-0 pr-2"><a class="profilelink profileid"></a></h3> 
+          <div class="text-muted">(#<span class="id"></span>)</div>
+        </div>
+
+        <!-- Image -->
+        <div class="cd-profile-image-container p-md-5 p-4 text-center" >
+          <img class="image img-fluid" src="">
+        </div>
+
+
+        <!-- Nav Tabs
+        <!-- ----------------------------------------------------------- -->
+        <hr class="my-0">
+        <ul class="nav row n-gutters m-n1 py-4 px-md-5 px-4" id="profile-tabs" role="tablist">
+          <li class="col p-1 nav-item" role="presentation">
+            <a class="w-100 btn btn-primary active" id="profile-tab" data-toggle="tab" href="#profile" 
+            aria-controls="profile" aria-selected="true">Profile</a>
+          </li>
+          <li class="col p-1 nav-item" role="presentation">
+            <a class="w-100 btn btn-primary" id="image-gallery-tab" data-toggle="tab" href="#image-gallery" 
+            aria-controls="image-gallery" aria-selected="true">Gallery</a>
+          </li>
+          <li class="col p-1 nav-item" role="presentation">
+            <a class="w-100 btn btn-primary" id="logs-tab" data-toggle="tab" href="#logs" 
+            aria-controls="logs" aria-selected="false">Logs</a>
+          </li>
+        </ul>
+        <hr class="my-0">
+
+
+        <!-- Main Info
+        <!-- ----------------------------------------------------------- -->
+        <div class="p-md-5 p-4 tab-content">
+
+          <!-- Main Profile
+          <!-- ----------------------------------------------------------- -->
+          <div class="tab-pane fade active show" id="profile" role="tabpanel" aria-labelledby="profile-tab" tabindex="0">
+            <h4 class="text-primary">Profile</h4>
+            <div class="row no-gutters m-n2">
+
+              <div class="col-md-6 p-2">
+                <div class="card bg-faded p-4 h-100">
+
+                  <!-- Item -->
+                  <div class="d-flex no-gutters mb-2">
+                    <b class="text-muted col-md-5 col-6">Species</b>
+                    <span class="species"></span>
+                  </div>
+    
+                  <!-- Item -->
+                  <div class="d-flex no-gutters mb-2">
+                    <b class="text-muted col-md-5 col-6">Rarity</b>
+                    <span class="rarity"></span>
+                  </div>
+    
+                  <!-- Item -->
+                  <div class="d-flex no-gutters mb-2">
+                    <b class="text-muted col-md-5 col-6">Design Type</b>
+                    <span class="designtype"></span>
+                  </div>
+                  
+                  <hr>
+
+                  <!-- Item -->
+                  <div>
+                    <b class="text-muted">Traits</b>
+                    <div class="px-4 cd-text-pre traits cd-traits-scroll"></div>
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="col-md-6 p-2">
+                <div class="card bg-faded p-4 h-100">
+
+                  <!-- Item -->
+                  <div class="d-flex no-gutters mb-2">
+                    <b class="text-muted col-md-5 col-6">Owner</b>
+                    <a class="owner ownerlink"></a>
+                  </div>
+    
+                  <!-- Item -->
+                  <div class="d-flex no-gutters mb-2">
+                    <b class="text-muted col-md-5 col-6">Artist</b>
+                    <a class="artist artistlink"></a>
+                  </div>
+    
+                  <!-- Item -->
+                  <div class="d-flex no-gutters mb-2">
+                    <b class="text-muted col-md-5 col-6">Designer</b>
+                    <a class="designer designerlink"></a>
+                  </div>
+
+                  <hr>
+    
+                  <!-- Item -->
+                  <div class="d-flex no-gutters mb-2">
+                    <b class="text-muted col-md-5 col-6">Value</b>
+                    <span>$<span class="value"></span></span>
+                  </div>
+    
+                  <!-- Item -->
+                  <div class="d-flex no-gutters mb-2">
+                    <b class="text-muted col-md-5 col-6">Status</b>
+                    <span class="status"></span>
+                  </div>
+
+                  <hr>
+                  
+                  <!-- Item -->
+                  <div>
+                    <b class="text-muted">Notes</b>
+                    <div class="px-4 cd-text-pre notes"></div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Image Gallery
+          <!-- ----------------------------------------------------------- -->
+          <div class="tab-pane fade" id="image-gallery" role="tabpanel" aria-labelledby="image-gallery-tab" tabindex="0">
+            <h4 class="text-primary">Gallery</h4>
+            <div id="gallery-gallery">
+
+              <!-- Pagination
+              <!-- --------------------------------------------------------------- -->
+              <div style="display: none;" class="gallery-pagination-container">
+                <hr>
+                <div class="nav d-flex justify-content-center my-n2">
+                  <div class="btn-prev page-item"><a class="page-link"><i class="fa fa-chevron-left"></i></a></div>
+                  <ul class="pagination gallery-pagination gallery-pagination-top justify-content-center m-0"></ul>
+                  <div class="btn-next page-item"><a class="page-link"><i class="fa fa-chevron-right"></i></a></div>
+                </div>
+                <hr>
+              </div>
+
+              <!-- List -->
+              <!-- --------------------------------------------------------------- -->
+              <div class="row no-gutters m-n2 gallery-list"></div>
+
+              <!-- List Item -->
+              <!-- --------------------------------------------------------------- -->
+              <div style="display: none;">
+                <div class="col-md-4 p-2" id="gallery-gallery-item">
+                  <div class="card bg-faded">
+
+                    <!-- Image-->
+                    <a class="card-body cd-gallery-card p-2 d-flex flex-fill profilelink" href="">
+                      <img class="image img-fluid m-auto rounded" src="" >
+                    </a>
+
+                    <!-- Artist -->
+                    <div class="card-footer bg-faded text-right px-3 py-1 small">
+                      Artist: <a class="artist artistlink"></a>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pagination
+              <!-- --------------------------------------------------------------- -->
+              <div style="display: none;" class="gallery-pagination-container">
+                <hr>
+                <div class="nav d-flex justify-content-center my-n2">
+                  <div class="btn-prev page-item"><a class="page-link"><i class="fa fa-chevron-left"></i></a></div>
+                  <ul class="pagination gallery-pagination gallery-pagination-bottom justify-content-center m-0"></ul>
+                  <div class="btn-next page-item"><a class="page-link"><i class="fa fa-chevron-right"></i></a></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          
+          
+          <!-- Logs
+          <!-- ----------------------------------------------------------- -->
+          <div class="tab-pane fade" id="logs" role="tabpanel" aria-labelledby="logs-tab" tabindex="0">
+            <h4 class="text-primary">Transaction Log</h4>
+            <div class="card bg-faded p-4" id="log-gallery">
+
+              <!-- List -->
+              <!-- --------------------------------------------------------------- -->
+              <div class="row no-gutters">
+                <div class="col-md-3"><b>Timestamp</b></div>
+                <div class="col-md-9"><b>Reason</b></div>
+              </div>
+              <hr>
+              <div class="log-list"></div>
+
+              <!-- List Item -->
+              <!-- --------------------------------------------------------------- -->
+              <div style="display: none;">
+                <div class="row no-gutters" id="log-gallery-item">
+                  <div class="col-md-3"><span class="timestamp"></span></div>
+                  <div class="col-md-9"><span class="reason"></span></div>
+                </div>
+              </div>
+
+              <!-- Pagination
+              <!-- --------------------------------------------------------------- -->
+              <div style="display: none;" class="log-pagination-container">
+                <hr>
+                <div class="nav d-flex justify-content-center mb-n4">
+                  <div class="btn-prev page-item"><a class="page-link"><i class="fa fa-chevron-left"></i></a></div>
+                  <ul class="pagination log-pagination log-pagination-top justify-content-center m-0"></ul>
+                  <div class="btn-next page-item"><a class="page-link"><i class="fa fa-chevron-right"></i></a></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Where to Update -->
+          <div class="card bg-faded py-2 px-3 mt-3 small text-center">
+            <b>If you need to update this entry, please do so <a href="">here</a>.</b>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+  
+
+  <!-- ----------------------------------------------------------------- -->
+  <!-- JS                                                                -->
+  <!-- ----------------------------------------------------------------- -->
+
+  <!-- JQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.js" integrity="sha256-H+K7U5CnXl1h5ywQfKtSj8PCmoN9aaq30gDh27Xc0jk=" crossorigin="anonymous"></script>
+
+  <!-- Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ho+j7jyWK8fNQe+A12Hb8AhRq26LrZ/JpcUGGOn+Y7RsweNrtN/tE3MoK7ZeZDyx" crossorigin="anonymous"></script>
+  
+  <!-- Bootstrap Multiselect -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/js/bootstrap-select.min.js"></script>
+
+  <!-- Charadex Script -->
+  <script src="styles/js/pages/masterlist.js" type="module"></script>
+  <script src="styles/js/pages/base.js" type="module"></script>
+
+
+
+
+  <script>
+    
+
+  document.addEventListener("DOMContentLoaded", function() {
+
+    const backdrop = document.getElementById("backdrop");
+    const enlargedImage = document.getElementById("enlarged-image-id");
+    const closeButton = document.querySelector(".x-button");
+    const notes = document.querySelector(".notes")
+
+    document.addEventListener("click", function(event){
+      const galleryImage = event.target.closest(".gallery-image");
+       if (galleryImage) {
+        enlargedImage.src = galleryImage.src;
+        backdrop.style.display = "flex";
+
+       }
+
+    });
+
+
+    closeButton.addEventListener("click", function(event){
+      backdrop.style.display = "none";
+      enlargedImage.src = "";
+
+
+    });
+  
+    document.addEventListener("click", function (event){
+     if (event.target === backdrop) {
+      backdrop.style.display = "none";
+      enlargedImage.src = "";
+     }
+   });
+  });
+
+
+
+  </script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+function showSlides(carousel, index) {
+    const slides = carousel.querySelectorAll(".mySlides");
+    const dots = carousel.querySelectorAll(".dot");
+
+if(!slides.length) return;
+
+index = (index + slides.length) % slides.length;
+slides.forEach(slide => {
+
+    slide.style.display = "none"
+});
+
+dots.forEach(dot => {
+    dot.classList.remove("active");
+});
+
+slides[index].style.display ="block";
+if (dots[index]) {
+    dots[index].classList.add("active");
+
+}
+carousel.dataset.slideIndex = index;
+
+}
+
+ // Initialize all carousels currently on the page
+  function initializeCarousels() {
+
+    document.querySelectorAll(".project-carousel").forEach(carousel => {
+
+      // Avoid initializing the same carousel more than once
+      if (carousel.dataset.initialized === "true") return;
+
+      carousel.dataset.initialized = "true";
+
+      // Every carousel starts on its first image
+      showSlides(carousel, 0);
+
+    });
+
+  }
+
+  document.addEventListener("click", event => {
+
+const control = event.target.closest(
+
+"[data-carousel-action], [data-slide-to]"
+);
+if(!control) return;
+const carousel = control.closest(".project-carousel");
+
+if (!carousel) return;
+
+const currentIndex = Number(carousel.dataset.slideIndex ||0)
+
+if(control.dataset.carouselAction ==="prev") {
+    showSlides(carousel, currentIndex -1);
+
+   
+}
+
+ if (control.dataset.carouselAction ==="next") {
+        showSlides(carousel, currentIndex + 1);
+    }
+
+
+    if (control.hasAttribute("data-slide-to")) {
+        showSlides(carousel, Number(control.dataset.slideTo));
+    }
+  });
+
+  initializeCarousels();
+  const gallery = document.querySelector(".charadex-list");
+  if (gallery) {
+
+    const observer = new MutationObserver(() => {
+initializeCarousels()
+    });
+
+observer.observe(gallery, {
+childList: true,
+subtree: true
+
+
+});
+
+
+
+}
+});
+ 
+
+</script>
+
+</body>
+
+</html>

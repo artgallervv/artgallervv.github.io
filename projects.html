@@ -1,0 +1,766 @@
+
+
+ <!-- ----------------------------------------------------------------- -->
+<!-- Set up gallery type here!                                          -->
+<!-- ----------------------------------------------------------------- -->
+<script>
+const galleryType = "project"
+</script>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+  <!-- ----------------------------------------------------------------- -->
+  <!-- About Your Site                                                   -->
+  <!-- ----------------------------------------------------------------- -->
+  <link rel="shortcut icon" type="image/png" href="assets/favicon.png" />
+  <title>Charadex masterlisttwo</title>
+  <meta name="title" content="Charadex masterlisttwo" />
+  <meta name="type" content="website" />
+  <meta name="url" content="https://www.charadex.com/" />
+  <meta name="image" content="assets/meta.png" />
+  <meta name="description" content="A tool for organizing small ARPGs and species.">
+
+  <!-- No AI scraping directives -->
+  <meta name="robots" content="noai">
+  <meta name="robots" content="noimageai">
+
+
+  <!-- ----------------------------------------------------------------- -->
+  <!-- Styles                                                            -->
+  <!-- ----------------------------------------------------------------- -->
+
+  <!-- Bootstrap CSS -->
+  <!-- Using Bootstrap 4.5 because its closest to Toyhou.se's current version -->
+  <!-- https://getbootstrap.com/docs/4.5/getting-started/introduction/ -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css" integrity="sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2" crossorigin="anonymous">
+  
+  <!-- Multiselect CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/css/bootstrap-select.min.css">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+  <!-- ----------------------------------------------------------------- -->
+  <!-- Optional Styles                                                   -->
+  <!-- ----------------------------------------------------------------- -->
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" type="text/css" href="styles/css/charadex.css">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400|Comfortaa:500" rel="stylesheet">
+
+<style>
+/* =========================================
+   MASONRY - INDIVIDUAL PROJECT PROFILE
+   Targets .gallery-list only.
+   Does not affect .charadex-list.
+   ========================================= */
+
+.gallery-list {
+    display: block !important;
+    width: 100% !important;
+
+    column-count: 4;
+    column-gap: 18px;
+}
+
+/* Individual generated gallery items */
+.gallery-list > * {
+    display: inline-block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+
+    margin: 0 0 18px !important;
+    padding: 0 !important;
+
+    vertical-align: top;
+
+    break-inside: avoid !important;
+    -webkit-column-break-inside: avoid !important;
+    page-break-inside: avoid !important;
+}
+
+/* Gallery cards */
+.gallery-list .card {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: hidden;
+}
+
+/* Gallery images */
+.gallery-list img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+    object-fit: contain;
+}
+
+/* Responsive columns */
+@media (max-width: 768px) {
+    .gallery-list {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 450px) {
+    .gallery-list {
+        column-count: 1;
+    }
+}
+    /* Main carousel */
+.project-carousel {
+  width: 100%;
+  margin: auto;
+}
+
+/* Image viewport */
+.slideshow-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  margin: auto;
+}
+
+/* Track containing all slides */
+.carousel-track {
+  display: flex;
+  width: 100%;
+  transition: transform 0.5s ease-in-out;
+}
+
+/* Individual slides */
+.mySlides {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+}
+
+.mySlides img {
+  display: block;
+  width: 100%;
+  height: 600px;
+  object-fit: contain;
+  margin: auto;
+}
+
+/* Arrow buttons */
+.prev,
+.next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+
+  padding: 16px;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+
+  background-color: rgba(0, 0, 0, 0.4);
+  border: none;
+
+  transition: background-color 0.3s ease;
+}
+
+.prev {
+  left: 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.next {
+  right: 0;
+  border-radius: 4px 0 0 4px;
+}
+
+.prev:hover,
+.next:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Thumbnail container */
+.carousel-thumbnails {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 1px 0;
+}
+
+/* Individual thumbnail buttons */
+.thumbnail {
+  width: 85px;
+  height: 70px;
+  padding: 3px;
+
+  overflow: hidden;
+  cursor: pointer;
+
+  background: transparent;
+  border: 2px solid transparent;
+  opacity: 0.55;
+
+  transition:
+    opacity 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbnail:hover {
+  opacity: 0.85;
+  
+}
+
+.thumbnail.active {
+  opacity: 1;
+  
+}
+
+/* Hide slides that don't have an image */
+.mySlides:empty {
+  display: none;
+}
+</style>
+</head>
+
+<body id="charadex-body">
+
+
+  <!-- --------------------------------------------------------------------
+  <-- Header
+  <-------------------------------------------------------------------- -->
+  <div class="load-html" id="header" data-source="includes/header.html"></div>
+
+
+  <!-- --------------------------------------------------------------------
+  <-- Main List
+  <-------------------------------------------------------------------- -->
+  <div class="mt-n5"  id="main-container">
+    <div id="charadex-gallery">
+
+      <!-- Top Card Container
+      <!-- ----------------------------------------------------------------- -->
+  
+
+      <!-- List Items Render Here
+      <!-- --------------------------------------------------------------- -->
+
+      <div id="load-items-here"></div>
+<script>
+const loadItemContainer = document.getElementById("load-items-here");
+if (galleryType === "custom") {
+    loadItemContainer.innerHTML = `
+          <div class="row no-gutters charadex-list softload m-n2"></div>`
+}
+
+else if (galleryType === "project") {
+    loadItemContainer.innerHTML = `
+          <div class="row no-gutters px-4 charadex-list softload m-n2"></div>`
+}
+
+
+else if(galleryType === "standard") {
+loadItemContainer.innerHTML =`
+    <div class="gallery-row charadex-list softload justify-content-center"></div>`
+}
+
+else {
+    loadItemContainer.innerHTML =`
+<center class="p-5">
+    <h1 class="mt-5" style="font-weight:900">Please select a gallery type to proceed!</h1>
+      <h3>You can do this by opening the HTML file for this page, then setting const galleryType to either <b>"standard"</b> or <b>"custom"</b>. <h3>
+    </center>
+  
+    `
+}
+
+</script>
+      <!-- Pagination
+      <!-- --------------------------------------------------------------- -->
+      <div style="display: none;" class="charadex-pagination-container">
+        <div class="card px-3 py-1 mt-4">
+          <div class="nav d-flex justify-content-center">
+            <div class="btn-prev page-item"><a class="page-link"><i class="fa fa-chevron-left"></i></a></div>
+            <ul class="pagination charadex-pagination charadex-pagination-bottom justify-content-center m-0"></ul>
+            <div class="btn-next page-item"><a class="page-link"><i class="fa fa-chevron-right"></i></a></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- --------------------------------------------------------------------
+  <-- Footer
+  <-------------------------------------------------------------------- -->
+  <div class="load-html" id="footer" data-source="includes/footer.html"></div>
+  
+<div class="backdrop" id="backdrop">
+
+  <span class="x-button">X</span>
+  <img class="enlarged-image mt-5" id ="enlarged-image-id" src="">
+  <span class="enlarged-notes"></span>
+
+</div>
+
+  <!-- --------------------------------------------------------------------
+  <-- Repeat Items
+  <-- Do not remove 'display:none;'
+  <-------------------------------------------------------------------- -->
+  <div style="display:none;">
+
+
+   <!-- Gallery Items
+    <!-- --------------------------------------------------------------- -->
+
+     <div class=" charadex-gallery-item  " id="charadex-gallery-item">
+
+    </div>
+
+  
+   
+<script>
+const loadEntry = document.getElementById("charadex-gallery-item");
+if (galleryType === "custom") {
+    loadEntry.innerHTML = `
+                <div class="h-100 mx-3">
+
+        <!-- Header -->
+    
+
+            <!-- Header -->
+  
+
+        <div class="notes"></div>
+
+        <!-- Image-->
+        <div class="card cd-gallery-card">
+          <img class="image img-fluid gallery-image " src="" >
+        </div>
+
+    
+
+      </div>`
+}
+
+else if(galleryType === "standard") {
+loadEntry.innerHTML =`
+          <div class="h-100">
+
+        <!-- Header -->
+    
+
+            <!-- Header -->
+  
+
+        <div class="notes"></div>
+
+        <!-- Image-->
+        <div class="card cd-gallery-card ">
+          <img class="image img-fluid gallery-image " src="" >
+        </div>
+
+    
+
+      </div>`
+}
+
+
+
+else if (galleryType === "project") {
+  loadEntry.innerHTML = `
+    <h3 class="mb-0">
+      <span class="projectname " ></span>
+      <a class="profilelink" href=""><span class="fa-stack fa-1x project-click">
+  <i class="fa-solid fa-circle fa-stack-2x"></i>
+  <i class="fa-solid fa-chevron-right fa-stack-1x fa-inverse"></i>
+</span></a>
+    </h3>
+
+    <h5 class="notes"></h5>
+
+    <div class="project-carousel">
+
+      <!-- Main image carousel -->
+      <div class="slideshow-container">
+
+        <div class="carousel-track">
+
+          <div class="mySlides">
+            <img class="image img-fluid gallery-image" src="" alt="">
+          </div>
+
+          <div class="mySlides">
+            <img class="image2 img-fluid gallery-image" src="" alt="">
+          </div>
+
+          <div class="mySlides">
+            <img class="image3 img-fluid gallery-image" src="" alt="">
+          </div>
+
+            <div class="mySlides">
+            <img class="image4 img-fluid gallery-image" src="" alt="">
+          </div>
+
+
+        </div>
+
+        <!-- Previous and next arrows -->
+        <button type="button"
+                class="prev"
+                data-carousel-action="prev"
+                aria-label="Previous image">
+          &#10094;
+        </button>
+
+        <button type="button"
+                class="next"
+                data-carousel-action="next"
+                aria-label="Next image">
+          &#10095;
+        </button>
+
+      </div>
+
+      <!-- Thumbnail buttons -->
+      <div class="carousel-thumbnails">
+
+        <button type="button"
+                class="thumbnail active"
+                data-slide-to="0"
+                aria-label="Show image 1">
+          <img src="" alt="">
+        </button>
+
+        <button type="button"
+                class="thumbnail"
+                data-slide-to="1"
+                aria-label="Show image 2">
+          <img src="" alt="">
+        </button>
+
+        <button type="button"
+                class="thumbnail"
+                data-slide-to="2"
+                aria-label="Show image 3">
+          <img src="" alt="">
+        </button>
+
+
+        
+        <button type="button"
+                class="thumbnail"
+                data-slide-to="3"
+                aria-label="Show image 4">
+          <img src="" alt="">
+        </button>
+
+      </div>
+
+    </div>
+  `;
+}
+
+else {
+    loadEntry.innerHTML =`
+
+  
+    `
+}
+</script>
+  
+
+
+    <!-- Gallery Profile
+    <!-- --------------------------------------------------------------- -->
+    <div class="col-12 p-2" id="charadex-profile">
+     <h4>   <a href="masterlistthree.html"><span class="fa-stack fa-1x project-click">  <i class="fa-solid fa-circle fa-stack-2x"></i>
+  <i class="fa-solid fa-chevron-left fa-stack-1x fa-inverse"></i></span> Back to main page</a></h4>
+      <div class="card">
+
+    <div class="row no-gutters">
+        <div class="col-lg-4 col-12">
+            <div class="px-2 py-4">
+                  <img class="image img-fluid col-12 " src="">
+            </div>
+
+        </div>
+         <div class="col-lg-8 col-12">
+
+            <p>
+                <h1 class="projectname"></h1>
+            <br>
+            <span = class="notes"></span>
+            </p>
+
+         </div>
+    </div>
+
+  
+
+    
+
+
+      </div>
+            <div class="card p-3  mt-3">
+   <h1 class="ml-3 mt-3">Image Gallery</h1>
+   
+        <!-- Main Info
+        <!-- ----------------------------------------------------------- -->
+        <div class="p-3 tab-content">
+
+      
+
+          <!-- Image Gallery
+          <!-- ----------------------------------------------------------- -->
+          <div class="" id="image-gallery">
+            <div id="gallery-gallery">
+
+              <!-- Pagination
+              <!-- --------------------------------------------------------------- -->
+              <div style="display: none;" class="gallery-pagination-container">
+           
+                <div class="nav d-flex justify-content-center mt-n4">
+                  <div class="btn-prev page-item"><a class="page-link"><i class="fa fa-chevron-left"></i></a></div>
+                  <ul class="pagination gallery-pagination gallery-pagination-top justify-content-center m-0"></ul>
+                  <div class="btn-next page-item"><a class="page-link"><i class="fa fa-chevron-right"></i></a></div>
+                </div>
+            <br>
+              </div>
+
+              <!-- List -->
+              <!-- --------------------------------------------------------------- -->
+              <div class=" gallery-list"></div>
+
+              <!-- List Item -->
+              <!-- --------------------------------------------------------------- -->
+              <div style="display: none;">
+                <div id="gallery-gallery-item">
+                  <div class="card bg-faded">
+                    
+                      <img class="image img-fluid rounded" src="" >
+                 
+                    <!-- Artist -->
+                    <div class="card-footer bg-faded text-right px-3 py-1 small">
+                      Artist: <a class="artist artistlink"></a>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pagination
+              <!-- --------------------------------------------------------------- -->
+              <div style="display: none;" class="gallery-pagination-container">
+            <br>
+                <div class="nav d-flex justify-content-center my-n2">
+                  <div class="btn-prev page-item"><a class="page-link"><i class="fa fa-chevron-left"></i></a></div>
+                  <ul class="pagination gallery-pagination gallery-pagination-bottom justify-content-center m-0"></ul>
+                  <div class="btn-next page-item"><a class="page-link"><i class="fa fa-chevron-right"></i></a></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+ 
+
+        
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+
+
+  
+
+    </div>
+
+
+  </div>
+  
+
+  <!-- ----------------------------------------------------------------- -->
+  <!-- JS                                                                -->
+  <!-- ----------------------------------------------------------------- -->
+
+  <!-- JQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.js" integrity="sha256-H+K7U5CnXl1h5ywQfKtSj8PCmoN9aaq30gDh27Xc0jk=" crossorigin="anonymous"></script>
+
+  <!-- Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ho+j7jyWK8fNQe+A12Hb8AhRq26LrZ/JpcUGGOn+Y7RsweNrtN/tE3MoK7ZeZDyx" crossorigin="anonymous"></script>
+  
+  <!-- Bootstrap Multiselect -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/js/bootstrap-select.min.js"></script>
+
+  <!-- Charadex Script -->
+  <script src="styles/js/pages/masterlistthree.js" type="module"></script>
+  <script src="styles/js/pages/base.js" type="module"></script>
+
+
+
+
+  <script>
+    
+
+ if (galleryType === "custom" || galleryType === "standard") {
+     document.addEventListener("DOMContentLoaded", function() {
+
+    const backdrop = document.getElementById("backdrop");
+    const enlargedImage = document.getElementById("enlarged-image-id");
+    const closeButton = document.querySelector(".x-button");
+    const notes = document.querySelector(".notes")
+
+    document.addEventListener("click", function(event){
+      const galleryImage = event.target.closest(".gallery-image");
+       if (galleryImage) {
+        enlargedImage.src = galleryImage.src;
+        backdrop.style.display = "flex";
+
+       }
+
+    });
+
+
+    closeButton.addEventListener("click", function(event){
+      backdrop.style.display = "none";
+      enlargedImage.src = "";
+
+
+    });
+  
+    document.addEventListener("click", function (event){
+     if (event.target === backdrop) {
+      backdrop.style.display = "none";
+      enlargedImage.src = "";
+     }
+   });
+  });
+
+ }
+
+
+  </script>
+
+  
+
+  <script>
+    
+document.addEventListener("DOMContentLoaded", () => {
+    
+function syncCarouselImages(carousel) {
+    const slides = carousel.querySelectorAll(".mySlides");
+    const thumbnails = carousel.querySelectorAll(".thumbnail");
+
+   slides.forEach((slide, index) => {
+    const mainImage = slide.querySelector("img");
+    const thumbnailImage = thumbnails[index]?.querySelector("img");
+    
+    if (!mainImage || !thumbnailImage) return;
+    const imageSource = mainImage.getAttribute("src");
+    if (imageSource && thumbnailImage.getAttribute("src") !== imageSource) {
+        thumbnailImage.src = imageSource
+    }
+   });
+}
+function showSlides(carousel, index) {
+    const track = carousel.querySelector(".carousel-track");
+    const slides = carousel.querySelectorAll(".mySlides");
+    const thumbnails = carousel.querySelectorAll(".thumbnail");
+
+
+    if (!track || !slides.length) return; 
+
+    index = (index + slides.length) % slides.length;
+    track.style.transform = `translateX(-${index * 100}%)`;
+    thumbnails.forEach((thumbnail, i) => {
+        thumbnail.classList.toggle("active", i === index);
+        thumbnail.setAttribute(
+            "aria-current", 
+            i === index ? "true" : "false"
+        );
+    });
+
+    carousel.dataset.slideIndex = index;
+    syncCarouselImages(carousel);
+
+}
+
+function initializeCarousels() {
+    document.querySelectorAll(".project-carousel").forEach(carousel => {
+        if (carousel.dataset.initialized === "true") {
+            syncCarouselImages(carousel);
+            return;
+        }
+        carousel.dataset.initialized = "true";
+        syncCarouselImages(carousel);
+        showSlides(carousel, 0);
+    });
+}
+
+document.addEventListener("click", event => {
+    const control = event.target.closest(
+    "[data-carousel-action], [data-slide-to]"
+);
+if (!control) return;
+const carousel = control.closest(".project-carousel");
+if (!carousel) return;
+const currentIndex = Number(carousel.dataset.slideIndex ||0);
+
+if (control.dataset.carouselAction === "prev") {
+    showSlides(carousel, currentIndex -1);
+}
+else if (control.dataset.carouselAction === "next") {
+    showSlides(carousel, currentIndex +1);
+}
+else if (control.hasAttribute("data-slide-to")) {
+    showSlides(carousel, Number(control.dataset.slideTo));
+}
+});
+
+initializeCarousels();
+
+const gallery = document.querySelector(".charadex-list");
+if (gallery) {
+    const observer = new MutationObserver(() => {
+        initializeCarousels();
+    });
+observer.observe(gallery, {
+    childList: true,
+    subtree: true, 
+    attriutes: true, 
+    attributeFilter: ["src"]
+});
+}
+
+});
+
+
+</script>
+
+</body>
+
+</html>
