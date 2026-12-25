@@ -15,9 +15,9 @@ let charadex = {};
 /* Any preview links will still show Charadex's information
 /* ==================================================================== */
 charadex.site = {
-  title: "verne site",
+  title: "ARTGALLERVV",
   url: "http://127.0.0.1:3000",
-  description: `verne porfiolio site`
+  description: `VERNE ARTGALLERVV'S PORTFOLIO`
 }
 
 /* ==================================================================== */
@@ -671,7 +671,7 @@ charadex.page.masterlisttwo = {
 charadex.page.masterlistthree = {
 
   sheetPage: charadex.sheet.pages.masterlistthree,
-  sitePage: 'masterlistthree',
+  sitePage: 'projects',
   dexSelector: 'charadex',
   profileProperty: 'design',
 
@@ -752,7 +752,7 @@ charadex.page.masterlistthree = {
 
       sort: {
         toggle: true,
-        key: "id",
+        key: "design",
         order: "asc",
         parameters: []
       },

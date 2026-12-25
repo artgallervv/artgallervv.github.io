@@ -457,10 +457,20 @@ a:active {
 
 .card {
   background-color: var(--cd-card-background-color) !important;
-  border-width: var(--cd-card-border-width) !important;
-  border-style: var(--cd-card-border-style) !important;
-  border-color: var(--cd-card-border-color) !important;
+  border-width: var(--cd-card-border-width) ;
+  border-style: var(--cd-card-border-style) ;
+  border-color: var(--cd-card-border-color) ;
   border-radius: var(--cd-border-radius) !important;
+ 
+}
+
+.effect-card {
+  background-color: var(--cd-card-background-color) !important;
+  border-width: 3px;
+  border-style: var(--cd-card-border-style) !important;
+  border-color: #000;
+  border-radius: var(--cd-border-radius) !important;
+  filter:drop-shadow(6px 6px 0px #000)
 }
 
 .card-header {
@@ -498,6 +508,9 @@ a:active {
   color: var(--cd-button-text-color) !important;
   background-color: var(--cd-button-background-color) !important;
   border-color: var(--cd-button-border-color) !important;
+    padding:3px;
+  padding-top:0px !important;
+  padding-bottom:0px !important
 }
 
 .btn.btn-primary:hover,
@@ -815,19 +828,23 @@ Im adding things and praying that they work,,, ouuu,,,
   cursor:pointer;
   color:#fff;
   position:absolute;
-  right:0;
-  top:0px;
-  padding:30px;
+ right:20px;
+  top:20px;
+  padding:10px;
   background-color:#555;
+  border-radius:50%;
+    padding-left:15px;
+   padding-right:15px;
 }
 
 
 .x-button:hover {
   color:#fff;
   position:fixed;
-  right:0;
-  padding:30px;
+  
+
   background-color:#787878;
+  transition:all ease-in-out 0.2s;
 }
 
 

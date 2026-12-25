@@ -22,13 +22,13 @@ const galleryType = "project"
   <!-- ----------------------------------------------------------------- -->
   <!-- About Your Site                                                   -->
   <!-- ----------------------------------------------------------------- -->
-  <link rel="shortcut icon" type="image/png" href="assets/favicon.png" />
-  <title>Charadex masterlisttwo</title>
-  <meta name="title" content="Charadex masterlisttwo" />
+  <link rel="shortcut icon" type="image/png" href="assets/ARTGALLERVV.svg" />
+  <title>ARTGALLERVV PROJECTS</title>
+  <meta name="title" content="project" />
   <meta name="type" content="website" />
-  <meta name="url" content="https://www.charadex.com/" />
-  <meta name="image" content="assets/meta.png" />
-  <meta name="description" content="A tool for organizing small ARPGs and species.">
+  <meta name="url" content="https://artgallervv.github.io/projects.html" />
+  <meta name="image" content="assets/ARTGALLERVV.svg" />
+  <meta name="description" content="I like many things.">
 
   <!-- No AI scraping directives -->
   <meta name="robots" content="noai">
@@ -152,7 +152,7 @@ const galleryType = "project"
 .mySlides img {
   display: block;
   width: 100%;
-  height: 600px;
+  height: auto;
   object-fit: contain;
   margin: auto;
 }
@@ -204,7 +204,7 @@ const galleryType = "project"
 
 /* Individual thumbnail buttons */
 .thumbnail {
-  width: 85px;
+  width:auto;
   height: 70px;
   padding: 3px;
 
@@ -257,7 +257,7 @@ const galleryType = "project"
   <!-- --------------------------------------------------------------------
   <-- Main List
   <-------------------------------------------------------------------- -->
-  <div class="mt-n5"  id="main-container">
+  <div class="mt-lg-n5"  id="main-container">
     <div id="charadex-gallery">
 
       <!-- Top Card Container
@@ -353,7 +353,7 @@ if (galleryType === "custom") {
             <!-- Header -->
   
 
-        <div class="notes"></div>
+       
 
         <!-- Image-->
         <div class="card cd-gallery-card">
@@ -375,7 +375,7 @@ loadEntry.innerHTML =`
             <!-- Header -->
   
 
-        <div class="notes"></div>
+      
 
         <!-- Image-->
         <div class="card cd-gallery-card ">
@@ -496,9 +496,9 @@ else {
     <!-- Gallery Profile
     <!-- --------------------------------------------------------------- -->
     <div class="col-12 p-2" id="charadex-profile">
-     <h4>   <a href="masterlistthree.html"><span class="fa-stack fa-1x project-click">  <i class="fa-solid fa-circle fa-stack-2x"></i>
+     <h4>   <a href="projects.html"><span class="fa-stack fa-1x project-click">  <i class="fa-solid fa-circle fa-stack-2x"></i>
   <i class="fa-solid fa-chevron-left fa-stack-1x fa-inverse"></i></span> Back to main page</a></h4>
-      <div class="card">
+      <div class="card effect-card">
 
     <div class="row no-gutters">
         <div class="col-lg-4 col-12">
@@ -507,14 +507,15 @@ else {
             </div>
 
         </div>
-         <div class="col-lg-8 col-12">
+         <div class="col-lg-8 col-12 px-lg-0 px-4 pb-4">
 
             <p>
                 <h1 class="projectname"></h1>
             <br>
             <span = class="notes"></span>
+            
             </p>
-
+<span = class="detailednote"></span>
          </div>
     </div>
 
@@ -524,7 +525,7 @@ else {
 
 
       </div>
-            <div class="card p-3  mt-3">
+            <div class="card effect-card p-3  mt-3">
    <h1 class="ml-3 mt-3">Image Gallery</h1>
    
         <!-- Main Info
@@ -564,7 +565,7 @@ else {
                  
                     <!-- Artist -->
                     <div class="card-footer bg-faded text-right px-3 py-1 small">
-                      Artist: <a class="artist artistlink"></a>
+                      Notes: <a class="artist artistlink"></a>
                     </div>
 
                   </div>
