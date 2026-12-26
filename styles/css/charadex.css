@@ -284,6 +284,14 @@ a:active {
 
 .navbar .navbar-nav .nav-link {
   color: var(--cd-navbar-link-color) !important;
+  
+ 
+}
+
+@media (max-width: 900px) and ( min-width:768px){
+  .navbar .navbar-nav .nav-link {
+   font-size:0.87rem !important; 
+}
 }
 
 .navbar .navbar-nav .nav-link:hover,
@@ -847,21 +855,47 @@ Im adding things and praying that they work,,, ouuu,,,
   transition:all ease-in-out 0.2s;
 }
 
-
+/* Masonry-style gallery */
 .gallery-row {
-  column-count:3;
-  column-gap:0px;
+  column-count: 3;
+  column-gap: 0px;
+  width: 100%;
 }
 
-@media (max-width:786px) {
+/* Individual gallery items */
+.gallery-row .charadex-gallery-item {
+  display: inline-block;
+  width: 100%;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  margin-bottom: 25px;
+  vertical-align: top;
+}
+
+/* Ensure images fit their columns */
+.gallery-row .charadex-gallery-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Tablet and smaller screens */
+@media screen and (max-width: 1024px) {
   .gallery-row {
-    column-count:1
+    column-count: 2;
   }
 }
 
+/* Mobile screens */
+@media screen and (max-width: 600px) {
+  .gallery-row {
+    column-count: 1;
+  }
+}
 .charadex-gallery-item {
   break-inside:avoid;
-  margin-bottom:30px;
+  margin-bottom:0px;
 }
 
 
